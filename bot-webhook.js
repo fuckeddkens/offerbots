@@ -50,21 +50,25 @@ async function handleMessage(bot, message) {
   }
 
   if (text.startsWith('/start')) {
+    const activated = await hasAccess(from.id);
+    const textToSend = activated
+      ? (
+          "Чтобы создать Business-оффер, отправь мне одной строкой ссылку на NFT, цену и язык:\n" +
+          "<code>https://t.me/nft/ИМЯ_ПОДАРКА 500 ru</code>\n\n" +
+          "Доступные языки:\n" +
+          "<code>eng</code> — английский\n" +
+          "<code>ru</code> — русский\n" +
+          "<code>iran</code> — персидский (иранский)\n" +
+          "<code>chin</code> — китайский"
+        )
+      : (
+          "Для доступа введи одноразовый код командой <code>/activate КОД</code>.\n" +
+          "Тариф: 4 GRAM, бессрочно.\n" +
+          "Купить активацию @BuyKefonovOfferBot"
+        );
     return bot.sendMessage({
       chat_id: message.chat.id,
-      text:
-        "Aqua Offer Bot готов.\n\n" +
-        "Для доступа введи одноразовый код командой <code>/activate КОД</code>.\n" +
-        "Тариф: 4 GRAM, бессрочно.\n\n" +
-        "Чтобы создать Business-оффер, отправь мне одной строкой ссылку на NFT, цену и язык:\n" +
-        "<code>https://t.me/nft/ИМЯ_ПОДАРКА 500 ru</code>\n\n" +
-        "Доступные языки:\n" +
-        "<code>eng</code> — английский\n" +
-        "<code>ru</code> — русский\n" +
-        "<code>iran</code> — персидский (иранский)\n" +
-        "<code>chin</code> — китайский\n\n" +
-        "После активации доступа создай оффер. Код оффера отправь покупателю через подключённый Telegram Business-аккаунт в формате <code>!offer КОД</code>.\n\n" +
-        "Чтобы получать уведомления, сначала нажми /start здесь.",
+      text: textToSend,
       parse_mode: 'HTML',
     });
   }
